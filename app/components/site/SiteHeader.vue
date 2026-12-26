@@ -42,6 +42,7 @@ defineExpose({
         </button>
         <NuxtLink
           to="/"
+          external
           class="truncate text-[15px] font-semibold tracking-tight text-[var(--color-primary)]"
         >
           {{ siteConfig.name }}

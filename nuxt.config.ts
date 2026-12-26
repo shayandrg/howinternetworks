@@ -60,6 +60,7 @@ export default defineNuxtConfig({
       routes: [
         "/",
         "/topics/",
+        "/library/",
         "/glossary/",
         "/about/",
         "/sitemap.xml",
