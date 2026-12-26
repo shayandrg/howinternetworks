@@ -59,6 +59,8 @@ export default defineNuxtConfig({
       ignore: ["/dev/stage", "/dev/stage/"],
       routes: [
         "/",
+        "/cables/", "/cables/path/", "/networks/",
+        "/dns/", "/tcp/", "/submarine-cables/",
         "/topics/",
         "/library/",
         "/glossary/",

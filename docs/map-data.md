@@ -8,4 +8,4 @@ The display uses the most frequently observed origin for the exact prefix. It co
 
 ## Submarine cables
 
-The three map views share the submarine atlas in public/design/assets/sea-map.js. Terrestrial infrastructure is excluded pending licensing. Routes and local connections are estimates. Cuts are simulations.
+The three map views share the submarine atlas in public/assets/explorers/assets/sea-map.js. Terrestrial infrastructure is excluded pending licensing. Routes and local connections are estimates. Cuts are simulations.
