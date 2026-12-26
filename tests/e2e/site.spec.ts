@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { topics } from "../../src/content";
 
 test.describe("site pages", () => {
-  test("home loads with hero player, search opens dns, and theme persists", async ({
+  test("library loads with hero player, search opens dns, and theme persists", async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -11,7 +11,7 @@ test.describe("site pages", () => {
     });
     page.on("pageerror", (err) => errors.push(err.message));
 
-    await page.goto("/", { waitUntil: "load" });
+    await page.goto("/library/", { waitUntil: "load" });
     await expect(
       page.getByRole("heading", {
         level: 1,

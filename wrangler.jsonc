@@ -2,6 +2,10 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "howinternetworks",
   "compatibility_date": "2026-11-25",
+  "previews": {},
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": ".output/public",
     "html_handling": "auto-trailing-slash",
