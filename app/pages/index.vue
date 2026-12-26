@@ -5,5 +5,5 @@ onMounted(() => window.location.reload());
 </script>
 
 <template>
-  <a href="/design/Main.dc.html">How the Internet Works</a>
+  <a href="/">How the Internet Works</a>
 </template>

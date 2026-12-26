@@ -8,6 +8,13 @@ export default defineEventHandler((event) => {
 
   const urls = [
     `${BASE_URL}/`,
+    `${BASE_URL}/cables/`,
+    `${BASE_URL}/cables/path/`,
+    `${BASE_URL}/networks/`,
+    `${BASE_URL}/dns/`,
+    `${BASE_URL}/tcp/`,
+    `${BASE_URL}/submarine-cables/`,
+    `${BASE_URL}/library/`,
     `${BASE_URL}/topics/`,
     `${BASE_URL}/glossary/`,
     `${BASE_URL}/about/`,
