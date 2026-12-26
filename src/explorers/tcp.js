@@ -396,7 +396,7 @@ const M = [
         [
           ["Source Port", "80"],
           ["Destination Port", "49152"],
-          ["Sequence Number", "1"],
+          ["Sequence Number", "1461"],
           ["Acknowledgment", "74"],
           ["Header Length", "20 bytes"],
           ["Flags", "ACK"],
@@ -824,6 +824,7 @@ const USE = [
 const IDS = ["router", "internet", "web"];
 const WAIT = [34, 18, 17, 26, 18, 35];
 export default {
+  id: "tcp",
   ST,
   M,
   R,

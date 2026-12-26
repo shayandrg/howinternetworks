@@ -41,7 +41,7 @@ defineProps({ v: { type: Object, required: true } });
                 padding: 8px 12px 8px 20px;
                 border-bottom: 1px solid #24272c;
               "
-            >
+            ><template v-if="v.isPacket"><ExplorerPacketHeader :v="v" /></template><template v-else>
               <div style="flex: none; min-width: 84px">
                 <div
                   style="
@@ -125,7 +125,7 @@ defineProps({ v: { type: Object, required: true } });
                   Where {{ v.sum }} ms go
                 </div>
               </div>
-              <div style="display: flex; background: #1c1e22; border-radius: 8px; padding: 2px">
+              </template><div style="display: flex; background: #1c1e22; border-radius: 8px; padding: 2px">
                 <button
                   type="button"
                   :aria-pressed="v.sceneOn"
@@ -140,10 +140,10 @@ defineProps({ v: { type: Object, required: true } });
                   @click="v.setList"
                 >
                   List
-                </button>
+                </button><button type="button" :aria-pressed="v.packetOn" :style="`height: 32px; padding: 0 12px; border-radius: 6px; font-size: 14px; font-weight: 500; background: ${v.packetBg}; color: ${v.packetCo}`" @click="v.setPacket">Packet</button>
               </div>
             </div>
-            <template v-if="v.isScene"
+            <ExplorerPacketView v-if="v.isPacket" :v="v" /><template v-if="v.isScene"
               ><div style="position: relative; height: 510px; overflow: hidden">
                 <div style="position: absolute; left: 50%; top: 0; width: 784px; height: 536px; margin-left: -392px">
                   <svg
@@ -2648,7 +2648,7 @@ defineProps({ v: { type: Object, required: true } });
               </div></template
             >
           </section>
-          <section
+          <section v-if="!v.isPacket"
             aria-label="Message"
             style="
               flex: 1 0 300px;
@@ -2973,14 +2973,14 @@ defineProps({ v: { type: Object, required: true } });
                       margin: 0;
                       text-align: right;
                       font-family: &quot;IBM Plex Mono&quot;, Consolas, monospace;
-                      overflow-wrap: anywhere;
+                      min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
                     "
                   >
                     {{ x.v }}
                   </dd>
                 </div></template
               >
-            </dl>
+            </dl><button type="button" style="margin-top: 12px; width: 100%; height: 40px; border-radius: 8px; background: #1c1e22; color: #eef0f2; font-size: 14px; font-weight: 600" @click="v.setPacket">Open packet</button>
           </section>
         </div>
         <section aria-label="Timeline" style="background: #131417; border-radius: 12px; padding: 12px 16px 12px">

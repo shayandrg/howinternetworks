@@ -559,6 +559,7 @@ const USE = [
 const IDS = ["router", "resolver", "root", "tld", "auth"];
 const WAIT = [12, 10, 20, 40, 0];
 export default {
+  id: "dns",
   ST,
   M,
   R,

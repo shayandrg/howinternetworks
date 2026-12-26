@@ -1,4 +1,5 @@
 import { ExplorerModel } from "./model";
+import { addPacket } from "./packetView";
 const TILES = [
   ["Eth", "local", "Ethernet", "MAC addresses, switch learning, and single-link frames"],
   ["Wi-Fi", "local", "Wi-Fi", "Radio discovery, association, and the 4-way handshake"],
@@ -49,7 +50,7 @@ const FAM = {
   apps: "#f58fb8",
   lost: "#ff6a5c",
 };
-export function createPlayback({ ST, M, R, USE, IDS, WAIT, initial }) {
+export function createPlayback({ id, ST, M, R, USE, IDS, WAIT, initial }) {
   const TOTAL = ST[ST.length - 1][1];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const mix = (c, p) => "color-mix(in srgb, " + c + " " + p + "%, #131417)";
@@ -58,7 +59,7 @@ export function createPlayback({ ST, M, R, USE, IDS, WAIT, initial }) {
   return new (class Playback extends ExplorerModel {
     constructor() {
       super();
-      this.state = { ...initial };
+      this.state = { stop: 0, part: 0, partOf: null, pLayer: null, field: null, ...initial };
     }
 
     mount() {
@@ -169,6 +170,8 @@ export function createPlayback({ ST, M, R, USE, IDS, WAIT, initial }) {
         q: s.q,
         isScene: s.view === "scene",
         isList: s.view === "list",
+        isPacket: s.view === "packet",
+        setPacket: set({ view: "packet" }),
         setScene: set({ view: "scene" }),
         setList: set({ view: "list" }),
         isStack: s.view === "stack",
@@ -207,6 +210,7 @@ export function createPlayback({ ST, M, R, USE, IDS, WAIT, initial }) {
       };
       on("scene", v.isScene);
       on("list", v.isList);
+      on("packet", v.isPacket);
       on("stack", s.view === "stack");
       on("lib", s.view === "lib");
       on("spy", s.spy);
@@ -402,7 +406,8 @@ export function createPlayback({ ST, M, R, USE, IDS, WAIT, initial }) {
       }
       v.stackY = (L.length - 5) * 25 + "px";
       v.layName = L[sel][0];
-      v.fields = L[sel][4].slice(0, 6).map((f) => ({ k: f[0], v: f[1] }));
+      v.fields = L[sel][4].slice(0, 5).map((f) => ({ k: f[0], v: f[1] }));
+      if (s.view === "packet" || s.view === "stack") addPacket(this, v, { lesson: id, M, run, m, phone: s.view === "stack" });
       return v;
     }
   })();
