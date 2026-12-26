@@ -1,9 +1,16 @@
-<script setup lang="ts">
-// A client-side return from the Vue library needs a full document load.
-definePageMeta({ layout: false });
-onMounted(() => window.location.reload());
+<script setup>
+import { createPlayback } from "@/explorers/playback";
+import lesson from "@/explorers/home";
+definePageMeta({ layout: "explorer" });
+useHead({ title: "How the Internet Works", titleTemplate: "%s" });
+const { mobile, view, model } = useExplorer(() => createPlayback(lesson), true);
+const route = useRoute();
+watch(
+  () => route.hash,
+  () => model.value.mount(),
+);
 </script>
-
 <template>
-  <a href="/">How the Internet Works</a>
+  <ExplorerHomeMobileView v-if="mobile" :v="view" />
+  <ExplorerHomeView v-else :v="view" />
 </template>
