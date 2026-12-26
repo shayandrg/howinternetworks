@@ -40,12 +40,12 @@ defineExpose({
         >
           <PanelLeft :size="18" :stroke-width="1.5" />
         </button>
-        <a
-          href="/"
+        <NuxtLink
+          to="/"
           class="truncate text-[15px] font-semibold tracking-tight text-[var(--color-primary)]"
         >
           {{ siteConfig.name }}
-        </a>
+        </NuxtLink>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-4">

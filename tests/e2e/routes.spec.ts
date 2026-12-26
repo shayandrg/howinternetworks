@@ -23,3 +23,29 @@ test("lesson URLs work on direct visits", async ({ page }) => {
     await expect(page.locator('a[href*=".dc"]')).toHaveCount(0);
   }
 });
+
+test("links keep the Nuxt document alive across explorers and history", async ({ page }) => {
+  const documents: string[] = [];
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => {
+    if (request.resourceType() === "document") documents.push(request.url());
+  });
+  await page.goto("/");
+  await page.locator('a[href="/cables/"]:visible').first().click();
+  await expect(page.locator("canvas")).toBeVisible();
+  await page.getByText("2Africa",{exact:true}).first().click();
+  await expect(page.locator('a[href="https://cablestatus.com/cables/2africa"]')).toBeVisible();
+  await page.getByRole("button", { name: "Close", exact:true }).first().click();
+  await page.getByText("Trace a path", {exact:true}).click();
+  await expect(page).toHaveURL(/\/cables\/path\/?$/);
+  await expect(page.getByText("Chennai", {exact:true}).first()).toBeVisible();
+  await page.locator('a[href="/networks/"]').first().click();
+  await expect(page.locator("#ris")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator("canvas")).toBeVisible();
+  await page.locator('a[href="/"]').first().click();
+  await expect(page).toHaveURL("/");
+  expect(documents).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
