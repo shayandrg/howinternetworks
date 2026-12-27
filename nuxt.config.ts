@@ -8,6 +8,8 @@ const flowSlugs = fs
   .filter((name) => name.endsWith(".ts") && !name.startsWith("_"))
   .map((name) => name.replace(/\.ts$/, ""));
 
+const sceneSlugs = fs.readdirSync(path.resolve("public/scenes")).map((name) => name.replace(/\.json$/, ""));
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-25",
   ssr: true,
@@ -67,6 +69,7 @@ export default defineNuxtConfig({
         "/about/",
         "/sitemap.xml",
         "/robots.txt",
+        ...sceneSlugs.map((slug) => `/explore/${slug}/`),
         ...flowSlugs.map((slug) => `/learn/${slug}/`),
         ...flowSlugs.map((slug) => `/embed/${slug}/`),
       ],

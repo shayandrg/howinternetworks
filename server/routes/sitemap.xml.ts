@@ -1,5 +1,6 @@
 import { defineEventHandler, setHeader } from "h3";
 import { topics } from "@/content";
+import explore from "@/content/topics";
 
 const BASE_URL = "https://howinternetworks.com";
 
@@ -18,6 +19,8 @@ export default defineEventHandler((event) => {
     `${BASE_URL}/topics/`,
     `${BASE_URL}/glossary/`,
     `${BASE_URL}/about/`,
+    ...explore.map((t) => `${BASE_URL}/explore/${t.slug}/`),
+    ...topics.filter((t) => !["dns", "tcp", "https"].includes(t.meta.slug)).map((t) => `${BASE_URL}/explore/${t.meta.slug}/`),
     ...topics.map((t) => `${BASE_URL}/learn/${t.meta.slug}/`),
   ];
 

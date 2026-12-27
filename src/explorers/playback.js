@@ -1,5 +1,6 @@
 import { ExplorerModel } from "./model";
 import { addPacket } from "./packetView";
+import { tileLink } from "./topics";
 const TILES = [
   ["Eth", "local", "Ethernet", "MAC addresses, switch learning, and single-link frames"],
   ["Wi-Fi", "local", "Wi-Fi", "Radio discovery, association, and the 4-way handshake"],
@@ -246,7 +247,7 @@ export function createPlayback({ id, ST, M, R, USE, IDS, WAIT, initial }) {
           color:active?"#0e0f11":"#eef0f2", dot:active?"#0e0f11":FAM[family],pick:set({tile:code})}
       })
       const cur = TILES.find((t) => t[0] === s.tile) || TILES[0];
-      Object.assign(v, { shown, tileName: cur[2], tileText: cur[3], tileCol: FAM[cur[1]] });
+      Object.assign(v, { shown, tileName: cur[2], tileText: cur[3], tileTo: tileLink(cur[0]), tileCol: FAM[cur[1]] });
       ["local", "routing", "transport", "names", "security", "apps"].forEach((f) => {
         v["fam_" + f] = () => this.update({ fam: s.fam === f ? null : f });
         v["fb_" + f] = s.fam === f ? "#2e3238" : "transparent";
