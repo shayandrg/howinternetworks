@@ -15,6 +15,12 @@ const LESSON = {
 const MOVE = 1500, REST = 900, READ = 2600;
 
 export const tileLink = (code) => (LESSON[code] ? `/explore/${LESSON[code]}/` : "");
+export const lessonPage = (code) => (code === "HTTPS" ? "/" : code === "DNS" ? "/dns/" : code === "TCP" ? "/tcp/" : tileLink(code));
+export const firstPage = (k) => {
+  if (!k) return "/";
+  const first = topics.find((t) => t.menu === SUBJECTS[k]);
+  return first ? `/explore/${first.slug}/` : "/";
+};
 export const topicList = (menu) => menu === "Protocols" ? [{ title: "HTTPS", to: "/" }, { title: "DNS", to: "/dns/" }, { title: "TCP", to: "/tcp/" }, ...Object.entries(LESSON).map(([title, slug]) => ({ title, slug, to: `/explore/${slug}/` }))] : [...(ELSEWHERE[menu] || []), ...topics.filter((t) => t.menu === menu).map((t) => ({ title: t.title, slug: t.slug, to: `/explore/${t.slug}/` }))];
 
 /** Finds a topic, or turns a protocol lesson from src/content/flows into the same shape. */
@@ -162,11 +168,11 @@ export function createTopic(topic, phone, open) {
         v["sub" + i] = i === s.subj;
         v["sb" + i] = i === s.subj ? "#26292e" : "transparent";
         v["sc" + i] = i === s.subj ? "#eef0f2" : "#8a909a";
-        v["sp" + i] = () => (i ? this.update({ subj: i }) : open("/"));
+        v["sp" + i] = () => (i === s.subj ? undefined : open(firstPage(i)));
       });
       v.menu = SUBJECTS[s.subj];
       v.slug = topic.slug;
-      v.subjects = SUBJECTS.slice(1).map((name, i) => ({ name, on: i + 1 === s.subj, bg: i + 1 === s.subj ? "#2e3238" : "#1c1e22", co: i + 1 === s.subj ? "#eef0f2" : "#b3b8c0", go: () => this.update({ subj: i + 1 }) }));
+      v.subjects = SUBJECTS.slice(1).map((name, i) => ({ name, on: i + 1 === s.subj, bg: i + 1 === s.subj ? "#2e3238" : "#1c1e22", co: i + 1 === s.subj ? "#eef0f2" : "#b3b8c0", go: () => (i + 1 === s.subj ? undefined : open(firstPage(i + 1))) }));
       Object.assign(v, { title: topic.title, line: topic.line, caption: st.caption, stepName: st.name, count: `${s.step + 1}/${n}`, facts: topic.facts, sources: topic.sources, paused: !s.on, playing: s.on, waiting: !s.scene && !s.failed, failed: s.failed, retry: () => this.load(), toggle: () => this.toggle(), next: () => this.go(s.step + 1, true), back: () => this.go(s.step - 1, true) });
       v.steps = topic.steps.map((x, i) => ({
         name: x.name, on: i === s.step, go: () => this.go(i, true), fill: i < s.step ? "100%" : i > s.step ? "0%" : Math.min(100, (s.t / this.length(i)) * 100) + "%", co: i === s.step ? "#eef0f2" : i < s.step ? "#b3b8c0" : "#8a909a",

@@ -1,4 +1,5 @@
 <script setup>
+import { firstPage } from "@/explorers/topics";
 defineProps({ v: { type: Object, required: true } });
 </script>
 <template>
@@ -133,7 +134,7 @@ defineProps({ v: { type: Object, required: true } });
         <path d="M6.300 9.100 13.700 5.400M6.300 10.900l7.400 3.700" /></svg
       >Networks</NuxtLink
     ><NuxtLink
-      to="/#journeys"
+      :to="firstPage(1)"
       style="
         flex: 1 0 60px;
         width: 56px;
@@ -172,7 +173,7 @@ defineProps({ v: { type: Object, required: true } });
         <circle cx="15" cy="4" r="1.500" /></svg
       >Journeys</NuxtLink
     ><NuxtLink
-      to="/#infrastructure"
+      :to="firstPage(2)"
       style="
         flex: 1 0 60px;
         width: 56px;
@@ -211,7 +212,7 @@ defineProps({ v: { type: Object, required: true } });
         <path d="M6 6.250h.01M6 13.750h.01" stroke-width="2.200" /></svg
       >Hardware</NuxtLink
     ><NuxtLink
-      to="/#addressing"
+      :to="firstPage(3)"
       style="
         flex: 1 0 60px;
         width: 56px;
@@ -248,7 +249,7 @@ defineProps({ v: { type: Object, required: true } });
         <path d="M8 3 6 17M14 3l-2 14M3.500 7.500h14M2.500 12.500h14" /></svg
       >Addresses</NuxtLink
     ><NuxtLink
-      to="/#security"
+      :to="firstPage(4)"
       style="
         flex: 1 0 60px;
         width: 56px;
@@ -285,7 +286,7 @@ defineProps({ v: { type: Object, required: true } });
         <path d="M10 2.500l6 2.200v4.600c0 4-2.600 6.600-6 8.200-3.400-1.600-6-4.200-6-8.200V4.700z" /></svg
       >Security</NuxtLink
     ><NuxtLink
-      to="/#web"
+      :to="firstPage(5)"
       style="
         flex: 1 0 60px;
         width: 56px;
@@ -323,7 +324,7 @@ defineProps({ v: { type: Object, required: true } });
         <path d="M3 8h14" /></svg
       >The web</NuxtLink
     ><NuxtLink
-      to="/#history"
+      :to="firstPage(6)"
       style="
         flex: 1 0 60px;
         width: 56px;

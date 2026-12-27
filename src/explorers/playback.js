@@ -1,6 +1,6 @@
 import { ExplorerModel } from "./model";
 import { addPacket } from "./packetView";
-import { tileLink } from "./topics";
+import { firstPage, lessonPage, tileLink } from "./topics";
 const TILES = [
   ["Eth", "local", "Ethernet", "MAC addresses, switch learning, and single-link frames"],
   ["Wi-Fi", "local", "Wi-Fi", "Radio discovery, association, and the 4-way handshake"],
@@ -51,7 +51,7 @@ const FAM = {
   apps: "#f58fb8",
   lost: "#ff6a5c",
 };
-export function createPlayback({ id, ST, M, R, USE, IDS, WAIT, initial }) {
+export function createPlayback({ id, ST, M, R, USE, IDS, WAIT, initial }, open) {
   const TOTAL = ST[ST.length - 1][1];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const mix = (c, p) => "color-mix(in srgb, " + c + " " + p + "%, #131417)";
@@ -67,6 +67,10 @@ export function createPlayback({ id, ST, M, R, USE, IDS, WAIT, initial }) {
       const k = ["protocols", "journeys", "infrastructure", "addressing", "security", "web", "history"].indexOf(
         location.hash.slice(1),
       );
+      if (k > 0) {
+        open(firstPage(k), { replace: true });
+        return;
+      }
       this.update({ ready: true, subj: k >= 0 ? k : initial.subj });
     }
 
@@ -233,18 +237,29 @@ export function createPlayback({ id, ST, M, R, USE, IDS, WAIT, initial }) {
 
       for (let k = 0; k < 7; k++) {
         v["sub" + k] = s.subj === k;
-        v["sp" + k] = set({ subj: k });
+        v["sp" + k] = k
+          ? () => (k === initial.subj ? undefined : open(firstPage(k)))
+          : () => (initial.subj === 0 ? this.update({ subj: 0 }) : open("/"));
         v["sb" + k] = s.subj === k ? "#26292e" : "transparent";
         v["sc" + k] = s.subj === k ? "#eef0f2" : "#8a909a";
       }
       const q = s.q.trim().toLowerCase();
       let shown = 0;
+      const samePage = (to) => {
+        const path = location.pathname;
+        return (path.endsWith("/") ? path : `${path}/`) === to;
+      };
       v.tiles = TILES.map(([code, family, label, description]) => {
         const match = (!q || [code,label,description].join(" ").toLowerCase().includes(q)) && (!s.fam || s.fam === family)
         if (match) shown++
         const active = s.tile === code
+        const to = lessonPage(code)
         return {code,label, opacity:match?1:0.16,background:active?FAM[family]:"#1c1e22",
-          color:active?"#0e0f11":"#eef0f2", dot:active?"#0e0f11":FAM[family],pick:set({tile:code})}
+          color:active?"#0e0f11":"#eef0f2", dot:active?"#0e0f11":FAM[family], to, active,
+          pick:() => {
+            if (samePage(to)) this.update(this.state.view === "lib" ? { tile: code, view: "scene" } : { tile: code });
+            else open(to);
+          }}
       })
       const cur = TILES.find((t) => t[0] === s.tile) || TILES[0];
       Object.assign(v, { shown, tileName: cur[2], tileText: cur[3], tileTo: tileLink(cur[0]), tileCol: FAM[cur[1]] });
