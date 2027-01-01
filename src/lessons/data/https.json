@@ -1,0 +1,1433 @@
+{
+ "id": "home",
+ "tile": "HTTPS",
+ "title": "How the Internet Works",
+ "initialTime": 18130,
+ "whatIf": [
+  {
+   "key": "cached",
+   "label": "Address cached"
+  },
+  {
+   "key": "plain",
+   "label": "No HTTPS"
+  }
+ ],
+ "lanes": [
+  {
+   "name": "DNS",
+   "family": "names"
+  },
+  {
+   "name": "TCP",
+   "family": "transport"
+  },
+  {
+   "name": "TLS",
+   "family": "security"
+  },
+  {
+   "name": "HTTP",
+   "family": "apps"
+  }
+ ],
+ "steps": [
+  {
+   "name": "Enter",
+   "caption": "You press Enter",
+   "screen": "",
+   "start": 0,
+   "end": 1900,
+   "waitMs": 0,
+   "activeObjects": [
+    "router",
+    "internet",
+    "dns",
+    "web"
+   ]
+  },
+  {
+   "name": "Look up",
+   "caption": "Find the address",
+   "screen": "Looking up",
+   "start": 1900,
+   "end": 5790,
+   "waitMs": 24,
+   "activeObjects": [
+    "router",
+    "internet",
+    "dns"
+   ],
+   "skippedWhen": "cached",
+   "cost": {
+    "label": "DNS",
+    "tone": "names"
+   }
+  },
+  {
+   "name": "Connect",
+   "caption": "Open a connection",
+   "screen": "Connecting",
+   "start": 5790,
+   "end": 11320,
+   "waitMs": 34,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "TCP",
+    "tone": "transport"
+   }
+  },
+  {
+   "name": "Secure",
+   "caption": "Agree on secret keys",
+   "screen": "Securing",
+   "start": 11320,
+   "end": 16850,
+   "waitMs": 36,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "skippedWhen": "plain",
+   "cost": {
+    "label": "TLS",
+    "tone": "security"
+   }
+  },
+  {
+   "name": "Exchange",
+   "caption": "The page travels sealed",
+   "screen": "Loading",
+   "start": 16850,
+   "end": 20740,
+   "waitMs": 18,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "HTTP",
+    "tone": "apps"
+   }
+  },
+  {
+   "name": "Paint",
+   "caption": "The browser paints the page",
+   "screen": "page",
+   "start": 20740,
+   "end": 22640,
+   "waitMs": 0,
+   "activeObjects": [
+    "router"
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "name": "Query",
+   "family": "names",
+   "lane": 0,
+   "step": 1,
+   "start": 2250,
+   "end": 3750,
+   "sentAtMs": 0,
+   "sealed": false,
+   "lost": false,
+   "bytes": 75,
+   "from": "Laptop",
+   "to": "DNS",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "8.8.8.8",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "61 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "8.8.8.8"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 53",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "61744"
+      },
+      {
+       "label": "Destination Port",
+       "value": "53"
+      },
+      {
+       "label": "Length",
+       "value": "41 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x7c42"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=0 (Query), RD=1"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reply",
+   "family": "names",
+   "lane": 0,
+   "step": 1,
+   "start": 3890,
+   "end": 5390,
+   "sentAtMs": 12,
+   "sealed": false,
+   "lost": false,
+   "bytes": 91,
+   "from": "DNS",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "77 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "8.8.8.8"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 61744",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "53"
+      },
+      {
+       "label": "Destination Port",
+       "value": "61744"
+      },
+      {
+       "label": "Length",
+       "value": "57 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x7c42"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=1 (Response), RD=1, RA=1"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Answer",
+       "value": "www.example.com A 203.0.113.10 (TTL 1722 s)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SYN",
+   "family": "transport",
+   "lane": 1,
+   "step": 2,
+   "start": 6140,
+   "end": 7640,
+   "sentAtMs": 24,
+   "sealed": false,
+   "lost": false,
+   "bytes": 66,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 2,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 443",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "52411"
+      },
+      {
+       "label": "Destination Port",
+       "value": "443"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1000"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "0"
+      },
+      {
+       "label": "Header Length",
+       "value": "32 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "SYN"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      },
+      {
+       "label": "Options",
+       "value": "MSS=1460, NOP, WS=7, NOP, NOP, SACK Permitted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SYN-ACK",
+   "family": "transport",
+   "lane": 1,
+   "step": 2,
+   "start": 7780,
+   "end": 9280,
+   "sentAtMs": 41,
+   "sealed": false,
+   "lost": false,
+   "bytes": 66,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 3,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 52411",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "443"
+      },
+      {
+       "label": "Destination Port",
+       "value": "52411"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "5000"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "1001"
+      },
+      {
+       "label": "Header Length",
+       "value": "32 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "SYN, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      },
+      {
+       "label": "Options",
+       "value": "MSS=1460, NOP, WS=7, NOP, NOP, SACK Permitted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ACK",
+   "family": "transport",
+   "lane": 1,
+   "step": 2,
+   "start": 9420,
+   "end": 10920,
+   "sentAtMs": 58,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 2,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 443",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "52411"
+      },
+      {
+       "label": "Destination Port",
+       "value": "443"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1001"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "5001"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hello",
+   "family": "security",
+   "lane": 2,
+   "step": 3,
+   "start": 11670,
+   "end": 13170,
+   "sentAtMs": 58,
+   "sealed": false,
+   "lost": false,
+   "bytes": 571,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 2,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "557 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 443",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "52411"
+      },
+      {
+       "label": "Destination Port",
+       "value": "443"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1001"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "5001"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "PSH, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    },
+    {
+     "name": "TLS",
+     "family": "security",
+     "summary": "ClientHello",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Handshake Type",
+       "value": "ClientHello (1)"
+      },
+      {
+       "label": "Supported Versions",
+       "value": "TLS 1.3 (0x0304)"
+      },
+      {
+       "label": "Cipher Suites",
+       "value": "TLS_AES_128_GCM_SHA256, TLS_CHACHA20_POLY1305_SHA256"
+      },
+      {
+       "label": "Key Share",
+       "value": "x25519 public key (32 bytes)"
+      },
+      {
+       "label": "Server Name (SNI)",
+       "value": "www.example.com"
+      },
+      {
+       "label": "ALPN",
+       "value": "h2, http/1.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Certificate",
+   "family": "security",
+   "lane": 2,
+   "step": 3,
+   "start": 13310,
+   "end": 14810,
+   "sentAtMs": 76,
+   "sealed": true,
+   "lost": false,
+   "bytes": 1708,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 3,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "1500 bytes, then 180"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 52411",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "443"
+      },
+      {
+       "label": "Destination Port",
+       "value": "52411"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "5001"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "1518"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "PSH, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    },
+    {
+     "name": "TLS",
+     "family": "security",
+     "summary": "ServerHello",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Handshake Type",
+       "value": "ServerHello (2)"
+      },
+      {
+       "label": "Selected Version",
+       "value": "TLS 1.3 (0x0304)"
+      },
+      {
+       "label": "Cipher Suite",
+       "value": "TLS_AES_128_GCM_SHA256"
+      },
+      {
+       "label": "Key Share",
+       "value": "x25519 public key (32 bytes)"
+      }
+     ]
+    },
+    {
+     "name": "TLS",
+     "family": "security",
+     "summary": "Encrypted",
+     "sealed": true,
+     "fields": [
+      {
+       "label": "EncryptedExtensions",
+       "value": "h2, http/1.1"
+      },
+      {
+       "label": "Certificate",
+       "value": "Leaf + intermediate for www.example.com"
+      },
+      {
+       "label": "CertificateVerify",
+       "value": "Signature over handshake transcript"
+      },
+      {
+       "label": "Finished",
+       "value": "HMAC verify data"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Finished",
+   "family": "security",
+   "lane": 2,
+   "step": 3,
+   "start": 14950,
+   "end": 16450,
+   "sentAtMs": 78,
+   "sealed": true,
+   "lost": false,
+   "bytes": 118,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 2,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "104 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 443",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "52411"
+      },
+      {
+       "label": "Destination Port",
+       "value": "443"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1518"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "6601"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "PSH, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    },
+    {
+     "name": "TLS",
+     "family": "security",
+     "summary": "Finished",
+     "sealed": true,
+     "fields": [
+      {
+       "label": "Handshake Type",
+       "value": "Finished (20)"
+      },
+      {
+       "label": "Verify Data",
+       "value": "HMAC over full handshake transcript"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "GET /",
+   "family": "apps",
+   "lane": 3,
+   "step": 4,
+   "start": 17200,
+   "end": 18700,
+   "sentAtMs": 94,
+   "sealed": true,
+   "lost": false,
+   "bytes": 136,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 2,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "122 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 443",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "52411"
+      },
+      {
+       "label": "Destination Port",
+       "value": "443"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1582"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "6601"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "PSH, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    },
+    {
+     "name": "TLS",
+     "family": "security",
+     "summary": "Data",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Content Type",
+       "value": "Application Data (23)"
+      },
+      {
+       "label": "Record Length",
+       "value": "77 bytes"
+      },
+      {
+       "label": "Cipher",
+       "value": "TLS_AES_128_GCM_SHA256"
+      }
+     ]
+    },
+    {
+     "name": "HTTP",
+     "family": "apps",
+     "summary": "GET / HTTP/1.1",
+     "sealed": true,
+     "fields": [
+      {
+       "label": "Request Line",
+       "value": "GET / HTTP/1.1"
+      },
+      {
+       "label": "Host",
+       "value": "www.example.com"
+      },
+      {
+       "label": "Accept",
+       "value": "text/html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "200 OK",
+   "family": "apps",
+   "lane": 3,
+   "step": 4,
+   "start": 18840,
+   "end": 20340,
+   "sentAtMs": 112,
+   "sealed": true,
+   "lost": false,
+   "bytes": 13090,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 3,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "1500 bytes, 9 packets"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 52411",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "443"
+      },
+      {
+       "label": "Destination Port",
+       "value": "52411"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "6601"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "1664"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "PSH, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    },
+    {
+     "name": "TLS",
+     "family": "security",
+     "summary": "Data",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Content Type",
+       "value": "Application Data (23)"
+      },
+      {
+       "label": "Record Length",
+       "value": "12599 bytes"
+      },
+      {
+       "label": "Cipher",
+       "value": "TLS_AES_128_GCM_SHA256"
+      }
+     ]
+    },
+    {
+     "name": "HTTP",
+     "family": "apps",
+     "summary": "HTTP/1.1 200 OK",
+     "sealed": true,
+     "fields": [
+      {
+       "label": "Status Line",
+       "value": "HTTP/1.1 200 OK"
+      },
+      {
+       "label": "Content-Type",
+       "value": "text/html; charset=utf-8"
+      },
+      {
+       "label": "Content-Length",
+       "value": "12500 bytes"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "routes": [
+  "M166.6 253.9L165.4 251.3Q164.3 248.6 166.5 257.4L169 267Q171.2 275.7 174.7 284L181.5 300Q185 308.2 185.6 313.5L185.6 313.5Q186.2 318.8 193.7 323.8L235 350.8Q242.5 355.8 250.5 351.7L342.6 305.7Q350.6 301.7 357.5 295.9L370.1 285.5Q377.1 279.7 383.5 273.5L400.5 257.2Q406.9 251 414.4 251.6L414.4 251.6Q421.9 252.2 429.9 248.2L526.6 199.9Q534.6 195.9 526.6 191.9L475.9 166.6Q467.9 162.6 461.9 155.8L454.1 146.9",
+  "M454.1 146.9L461.9 155.8Q467.9 162.6 475.9 166.6L526.6 191.9Q534.6 195.9 526.6 199.9L429.9 248.2Q421.9 252.2 414.4 251.6L414.4 251.6Q406.9 251 400.5 257.2L383.5 273.5Q377.1 279.7 370.1 285.5L357.5 295.9Q350.6 301.7 342.6 305.7L250.5 351.7Q242.5 355.8 235 350.8L193.7 323.8Q186.2 318.8 185.6 313.5L185.6 313.5Q185 308.2 181.5 300L174.7 284Q171.2 275.7 169 267L166.5 257.4Q164.3 248.6 165.4 251.3L166.6 253.9",
+  "M166.6 253.9L165.4 251.3Q164.3 248.6 166.5 257.4L169 267Q171.2 275.7 174.7 284L181.5 300Q185 308.2 185.6 313.5L185.6 313.5Q186.2 318.8 193.7 323.8L235 350.8Q242.5 355.8 250.5 351.7L342.6 305.7Q350.6 301.7 357.5 295.9L370.1 285.5Q377.1 279.7 386 280.5L409.5 282.4Q418.4 283.2 424.8 289.6L429.4 294.2Q435.7 300.6 442.9 306L448.1 309.9Q455.2 315.3 458 323.9L462.9 339.4Q465.6 348 473.6 352L503.6 367Q511.6 371 515.4 362.8L518.2 356.8Q522 348.7 530 350.2L530 350.2Q538 351.7 546.1 347.7L622 309.7Q630 305.7 636.8 299.8L653 285.5",
+  "M653 285.5L636.8 299.8Q630 305.7 622 309.7L546.1 347.7Q538 351.7 530 350.2L530 350.2Q522 348.7 518.2 356.8L515.4 362.8Q511.6 371 503.6 367L473.6 352Q465.6 348 462.9 339.4L458 323.9Q455.2 315.3 448.1 309.9L442.9 306Q435.7 300.6 429.4 294.2L424.8 289.6Q418.4 283.2 409.5 282.4L386 280.5Q377.1 279.7 370.1 285.5L357.5 295.9Q350.6 301.7 342.6 305.7L250.5 351.7Q242.5 355.8 235 350.8L193.7 323.8Q186.2 318.8 185.6 313.5L185.6 313.5Q185 308.2 181.5 300L174.7 284Q171.2 275.7 169 267L166.5 257.4Q164.3 248.6 165.4 251.3L166.6 253.9"
+ ]
+}

@@ -1,18 +1,12 @@
-<script setup>
-import { createPlayback } from "@/explorers/playback";
-import lesson from "@/explorers/tcp";
-definePageMeta({ layout: "explorer" });
+<script setup lang="ts">
+import lesson from "@/lessons/data/tcp.json";
+import scene from "@/lessons/data/tcp.scene.json";
+import type { Lesson, LessonScene } from "@/lessons/types";
+
 useHead({ title: "TCP" });
-const { view, model } = useExplorer(() => createPlayback(lesson, navigateTo), false);
-const route = useRoute();
-watch(
-  () => route.hash,
-  () => model.value.mount(),
-);
-onNuxtReady(() => {
-  if (location.hash) model.value.mount();
-});
+useSeoMeta({ description: "See how TCP numbers every byte, notices a lost piece and sends it again." });
 </script>
+
 <template>
-  <ExplorerTcpView :v="view" />
+  <LessonPage :lesson="lesson as Lesson" :scene="scene as LessonScene" />
 </template>

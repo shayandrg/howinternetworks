@@ -1,13 +1,19 @@
-<script setup>
-import { createTopic, loadTopic } from "@/explorers/topics";
-definePageMeta({ layout: "explorer" });
-const route = useRoute();
-const { data: topic } = await useAsyncData("topic-" + route.params.slug, () => loadTopic(route.params.slug));
+<script setup lang="ts">
+import { loadTopic } from "@/topics/load";
+
+const route = useRoute("explore-slug");
+const { slug } = route.params;
+const { data: topic } = await useAsyncData(`topic-${slug}`, () => loadTopic(slug));
 if (!topic.value) throw createError({ statusCode: 404, statusMessage: "No such topic", fatal: true });
-useHead({ title: topic.value.title, meta: [{ name: "description", content: topic.value.line }] });
-const { mobile, view } = useExplorer((phone) => createTopic(topic.value, phone, navigateTo), true);
+
+useHead({ title: topic.value.title });
+useSeoMeta({ description: topic.value.line });
+
+const isPhone = useIsPhone();
+const player = useTopicPlayer(topic.value);
 </script>
+
 <template>
-  <ExplorerTopicMobileView v-if="mobile" :v="view" />
-  <ExplorerTopicView v-else :v="view" />
+  <TopicMobile v-if="isPhone" :player="player" />
+  <TopicDesktop v-else :player="player" />
 </template>

@@ -1,0 +1,83 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+svg,
+canvas {
+  display: block;
+}
+
+button,
+input {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  text-align: inherit;
+}
+
+input {
+  outline: none;
+}
+
+label {
+  cursor: text;
+}
+
+a {
+  color: inherit;
+}
+
+button:hover,
+a:hover {
+  filter: brightness(1.18);
+}
+
+button:active {
+  filter: brightness(0.9);
+}
+
+label:focus-within,
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+label input:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

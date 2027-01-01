@@ -81,6 +81,3 @@ export const topics: Flow[] = [
   modbusFlow,
 ];
 
-export function getTopic(slug: string): Flow | undefined {
-  return topics.find((t) => t.meta.slug === slug);
-}

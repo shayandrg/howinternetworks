@@ -1,18 +1,12 @@
-<script setup>
-import { createPlayback } from "@/explorers/playback";
-import lesson from "@/explorers/dns";
-definePageMeta({ layout: "explorer" });
+<script setup lang="ts">
+import lesson from "@/lessons/data/dns.json";
+import scene from "@/lessons/data/dns.scene.json";
+import type { Lesson, LessonScene } from "@/lessons/types";
+
 useHead({ title: "DNS" });
-const { view, model } = useExplorer(() => createPlayback(lesson, navigateTo), false);
-const route = useRoute();
-watch(
-  () => route.hash,
-  () => model.value.mount(),
-);
-onNuxtReady(() => {
-  if (location.hash) model.value.mount();
-});
+useSeoMeta({ description: "Follow one address lookup from your laptop to the root servers and back." });
 </script>
+
 <template>
-  <ExplorerDnsView :v="view" />
+  <LessonPage :lesson="lesson as Lesson" :scene="scene as LessonScene" />
 </template>

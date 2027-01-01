@@ -1,0 +1,1107 @@
+{
+ "id": "dns",
+ "tile": "DNS",
+ "title": "DNS",
+ "initialTime": 7390,
+ "whatIf": [
+  {
+   "key": "cached",
+   "label": "Answer cached"
+  }
+ ],
+ "lanes": [
+  {
+   "name": "You",
+   "family": "names"
+  },
+  {
+   "name": "Root",
+   "family": "names"
+  },
+  {
+   "name": ".com",
+   "family": "names"
+  },
+  {
+   "name": "Domain",
+   "family": "names"
+  }
+ ],
+ "steps": [
+  {
+   "name": "Ask",
+   "caption": "Ask the resolver",
+   "screen": "Looking up",
+   "start": 0,
+   "end": 2250,
+   "waitMs": 12,
+   "activeObjects": [
+    "router",
+    "resolver"
+   ],
+   "cost": {
+    "label": "Ask",
+    "tone": "names"
+   }
+  },
+  {
+   "name": "Root",
+   "caption": "Root knows who runs .com",
+   "screen": "Looking up",
+   "start": 2250,
+   "end": 6140,
+   "waitMs": 10,
+   "activeObjects": [
+    "resolver",
+    "root"
+   ],
+   "skippedWhen": "cached",
+   "cost": {
+    "label": "Root",
+    "tone": "names"
+   }
+  },
+  {
+   "name": ".com",
+   "caption": ".com knows who runs example.com",
+   "screen": "Looking up",
+   "start": 6140,
+   "end": 10030,
+   "waitMs": 20,
+   "activeObjects": [
+    "resolver",
+    "tld"
+   ],
+   "skippedWhen": "cached",
+   "cost": {
+    "label": ".com",
+    "tone": "names"
+   }
+  },
+  {
+   "name": "Domain",
+   "caption": "The domain server has the address",
+   "screen": "Looking up",
+   "start": 10030,
+   "end": 13920,
+   "waitMs": 40,
+   "activeObjects": [
+    "resolver",
+    "auth"
+   ],
+   "skippedWhen": "cached",
+   "cost": {
+    "label": "Domain",
+    "tone": "names"
+   }
+  },
+  {
+   "name": "Answer",
+   "caption": "Answer saved for next time",
+   "screen": "Found",
+   "start": 13920,
+   "end": 16170,
+   "waitMs": 0,
+   "activeObjects": [
+    "router",
+    "resolver"
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "name": "Query",
+   "family": "names",
+   "lane": 0,
+   "step": 0,
+   "start": 350,
+   "end": 1850,
+   "sentAtMs": 0,
+   "sealed": false,
+   "lost": false,
+   "bytes": 75,
+   "from": "Laptop",
+   "to": "Resolver",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "8.8.8.8",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "61 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "8.8.8.8"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 53",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "54871"
+      },
+      {
+       "label": "Destination Port",
+       "value": "53"
+      },
+      {
+       "label": "Length",
+       "value": "41 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x9a3e"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=0 (Query), RD=1"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Query",
+   "family": "names",
+   "lane": 1,
+   "step": 1,
+   "start": 2600,
+   "end": 4100,
+   "sentAtMs": 12,
+   "sealed": false,
+   "lost": false,
+   "bytes": 86,
+   "from": "Resolver",
+   "to": "Root",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "198.41.0.4",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "72 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "8.8.8.8"
+      },
+      {
+       "label": "Destination IP",
+       "value": "198.41.0.4"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 53",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "38143"
+      },
+      {
+       "label": "Destination Port",
+       "value": "53"
+      },
+      {
+       "label": "Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x51c7"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=0 (Query), RD=0"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Additional (EDNS0 OPT)",
+       "value": "UDP payload size 1232 bytes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ask .com",
+   "family": "names",
+   "lane": 1,
+   "step": 1,
+   "start": 4240,
+   "end": 5740,
+   "sentAtMs": 17,
+   "sealed": false,
+   "lost": false,
+   "bytes": 137,
+   "from": "Root",
+   "to": "Resolver",
+   "route": 2,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "8.8.8.8",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "123 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "198.41.0.4"
+      },
+      {
+       "label": "Destination IP",
+       "value": "8.8.8.8"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 38143",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "53"
+      },
+      {
+       "label": "Destination Port",
+       "value": "38143"
+      },
+      {
+       "label": "Length",
+       "value": "103 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x51c7"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=1 (Response)"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Authority",
+       "value": "com NS a.gtld-servers.net"
+      },
+      {
+       "label": "Additional (Glue)",
+       "value": "a.gtld-servers.net A 192.5.6.30"
+      },
+      {
+       "label": "EDNS0 OPT",
+       "value": "UDP payload size 1232 bytes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Query",
+   "family": "names",
+   "lane": 2,
+   "step": 2,
+   "start": 6490,
+   "end": 7990,
+   "sentAtMs": 22,
+   "sealed": false,
+   "lost": false,
+   "bytes": 86,
+   "from": "Resolver",
+   "to": ".com",
+   "route": 3,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.5.6.30",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "72 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "8.8.8.8"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.5.6.30"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 53",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "41766"
+      },
+      {
+       "label": "Destination Port",
+       "value": "53"
+      },
+      {
+       "label": "Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x2b90"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=0 (Query), RD=0"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Additional (EDNS0 OPT)",
+       "value": "UDP payload size 1232 bytes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ask domain",
+   "family": "names",
+   "lane": 2,
+   "step": 2,
+   "start": 8130,
+   "end": 9630,
+   "sentAtMs": 32,
+   "sealed": false,
+   "lost": false,
+   "bytes": 154,
+   "from": ".com",
+   "to": "Resolver",
+   "route": 4,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "8.8.8.8",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "140 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.5.6.30"
+      },
+      {
+       "label": "Destination IP",
+       "value": "8.8.8.8"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 41766",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "53"
+      },
+      {
+       "label": "Destination Port",
+       "value": "41766"
+      },
+      {
+       "label": "Length",
+       "value": "120 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x2b90"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=1 (Response)"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Authority",
+       "value": "example.com NS ns1.example.com; example.com NS ns2.example.com"
+      },
+      {
+       "label": "Additional (Glue)",
+       "value": "ns1.example.com A 198.51.100.53; ns2.example.com A 198.51.100.54"
+      },
+      {
+       "label": "EDNS0 OPT",
+       "value": "UDP payload size 1232 bytes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Query",
+   "family": "names",
+   "lane": 3,
+   "step": 3,
+   "start": 10380,
+   "end": 11880,
+   "sentAtMs": 42,
+   "sealed": false,
+   "lost": false,
+   "bytes": 86,
+   "from": "Resolver",
+   "to": "Domain",
+   "route": 5,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "198.51.100.53",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "72 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "8.8.8.8"
+      },
+      {
+       "label": "Destination IP",
+       "value": "198.51.100.53"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 53",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "50911"
+      },
+      {
+       "label": "Destination Port",
+       "value": "53"
+      },
+      {
+       "label": "Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0xe604"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=0 (Query), RD=0"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Additional (EDNS0 OPT)",
+       "value": "UDP payload size 1232 bytes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Address",
+   "family": "names",
+   "lane": 3,
+   "step": 3,
+   "start": 12020,
+   "end": 13520,
+   "sentAtMs": 62,
+   "sealed": false,
+   "lost": false,
+   "bytes": 102,
+   "from": "Domain",
+   "to": "Resolver",
+   "route": 6,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "8.8.8.8",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "88 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "198.51.100.53"
+      },
+      {
+       "label": "Destination IP",
+       "value": "8.8.8.8"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 50911",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "53"
+      },
+      {
+       "label": "Destination Port",
+       "value": "50911"
+      },
+      {
+       "label": "Length",
+       "value": "68 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0xe604"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=1 (Response), AA=1"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Answer",
+       "value": "www.example.com A 203.0.113.10 (TTL 3600 s)"
+      },
+      {
+       "label": "EDNS0 OPT",
+       "value": "UDP payload size 1232 bytes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Address",
+   "family": "names",
+   "lane": 0,
+   "step": 4,
+   "start": 14270,
+   "end": 15770,
+   "sentAtMs": 82,
+   "sealed": false,
+   "lost": false,
+   "bytes": 91,
+   "from": "Resolver",
+   "to": "Laptop",
+   "route": 7,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "77 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "UDP (17)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "8.8.8.8"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "UDP",
+     "family": "transport",
+     "summary": "port 54871",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "53"
+      },
+      {
+       "label": "Destination Port",
+       "value": "54871"
+      },
+      {
+       "label": "Length",
+       "value": "57 bytes"
+      },
+      {
+       "label": "Checksum",
+       "value": "Present"
+      }
+     ]
+    },
+    {
+     "name": "DNS",
+     "family": "names",
+     "summary": "www.example.com",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Transaction ID",
+       "value": "0x9a3e"
+      },
+      {
+       "label": "Flags",
+       "value": "QR=1 (Response), RD=1, RA=1"
+      },
+      {
+       "label": "Question",
+       "value": "www.example.com IN A"
+      },
+      {
+       "label": "Answer",
+       "value": "www.example.com A 203.0.113.10 (TTL 3600 s)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "routes": [
+  "M166.6 253.9L165.4 251.3Q164.3 248.6 166.5 257.4L169 267Q171.2 275.7 174.7 284L181.5 300Q185 308.2 185.6 313.5L185.6 313.5Q186.2 318.8 193.7 323.8L235 350.8Q242.5 355.8 250.5 351.7L342.6 305.7Q350.6 301.7 357.5 295.9L377.1 279.7",
+  "M406.9 251L526.3 199.5Q534.6 195.9 526.6 191.9L475.9 166.6Q467.9 162.6 461.9 155.8L454.1 146.9",
+  "M454.1 146.9L461.9 155.8Q467.9 162.6 475.9 166.6L526.6 191.9Q534.6 195.9 526.3 199.5L406.9 251",
+  "M439.1 267.1L583.9 203Q592.1 199.3 600.1 203.4L614 210.3Q622 214.3 628.9 213.4L635.8 212.4",
+  "M635.8 212.4L628.9 213.4Q622 214.3 614 210.3L600.1 203.4Q592.1 199.3 583.9 203L439.1 267.1",
+  "M424.2 288.4L515.3 342Q523.1 346.6 530 345.6L536.9 344.7",
+  "M536.9 344.7L530 345.6Q523.1 346.6 515.3 342L424.2 288.4",
+  "M377.1 279.7L357.5 295.9Q350.6 301.7 342.6 305.7L250.5 351.7Q242.5 355.8 235 350.8L193.7 323.8Q186.2 318.8 185.6 313.5L185.6 313.5Q185 308.2 181.5 300L174.7 284Q171.2 275.7 169 267L166.5 257.4Q164.3 248.6 165.4 251.3L166.6 253.9"
+ ]
+}

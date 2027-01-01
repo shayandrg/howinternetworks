@@ -1,10 +1,12 @@
-<script setup>
-import { createExplorer } from "@/explorers/networks";
-definePageMeta({ layout: "explorer" });
+<script setup lang="ts">
 useHead({ title: "Networks" });
-const { mobile, view } = useExplorer(createExplorer, true);
+useSeoMeta({ description: "See which networks carry traffic to an address, and follow a real route from six cities." });
+
+const isPhone = useIsPhone();
+const networks = useNetworks({ isPhone });
 </script>
+
 <template>
-  <ExplorerNetworksMobileView v-if="mobile" :v="view" />
-  <ExplorerNetworksView v-else :v="view" />
+  <NetworksMobile v-if="isPhone" :networks="networks" />
+  <NetworksDesktop v-else :networks="networks" />
 </template>

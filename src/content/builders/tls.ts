@@ -1,4 +1,4 @@
-import type { StageEvent } from "@/engine/types";
+import type { StageEvent } from "@/content/types";
 import { EPHEMERAL_PORT_START, LAPTOP_MAC, ROUTER_MAC } from "@/content/world";
 import { IPV4_HEADER, TCP_BASE_HEADER, tcpFrameBytes } from "./sizes";
 import { ethernetLayer, ipv4Layer, tcpLayer } from "./layers";

@@ -1,4 +1,4 @@
-import type { Layer } from "@/engine/types";
+import type { Layer } from "@/content/types";
 import { LAPTOP_MAC, ROUTER_MAC } from "@/content/world";
 import {
   IPV4_HEADER,

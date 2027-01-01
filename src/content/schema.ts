@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { StageEvent } from "@/engine/types";
+import type { StageEvent } from "@/content/types";
 
 export const GroupIdSchema = z.enum([
   "joining",
@@ -13,8 +13,6 @@ export const GroupIdSchema = z.enum([
   "calls",
   "machines",
 ]);
-
-export type GroupId = z.infer<typeof GroupIdSchema>;
 
 export const ActorKindSchema = z.enum([
   "laptop",
@@ -372,11 +370,5 @@ export const GlossaryTermSchema = z
   })
   .strict();
 
-export type TopicMeta = z.infer<typeof TopicMetaSchema>;
-export type TryIt = z.infer<typeof TryItSchema>;
 export type Flow = z.infer<typeof FlowSchema>;
 export type GlossaryTerm = z.infer<typeof GlossaryTermSchema>;
-
-export function defineFlow(flow: Flow): Flow {
-  return flow;
-}

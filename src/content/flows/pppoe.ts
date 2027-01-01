@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { ethernetLayer, ipv4Layer, tcpLayer } from "../builders/layers";
 import { IPV4_HEADER, padFrameBytes, TCP_BASE_HEADER } from "../builders/sizes";
 import { EPHEMERAL_PORT_START, LAPTOP_IP, LAPTOP_MAC, ROUTER_LAN_IP, ROUTER_MAC, ROUTER_WAN_IP, SERVER_MAC, WEB_SERVER_IP } from "../world";

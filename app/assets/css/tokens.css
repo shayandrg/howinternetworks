@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from the page up */
+  --page: #0b0c0e;
+  --map: #0e1013;
+  --panel: #131417;
+  --raised: #1c1e22;
+  --raised-strong: #26292e;
+  --selected: #2e3238;
+  --progress: #343840;
+
+  /* Lines */
+  --line: #24272c;
+  --line-strong: #3a3e46;
+  --control-edge: #6f7681;
+
+  /* Text */
+  --ink: #eef0f2;
+  --ink-soft: #b3b8c0;
+  --ink-muted: #8a909a;
+  --ink-note: #a2a8b1;
+  --ink-inverse: #0e0f11;
+
+  /* Protocol families */
+  --tone-local: #a3acb9;
+  --tone-routing: #55c2d4;
+  --tone-transport: #f0ab4c;
+  --tone-names: #74a9ff;
+  --tone-security: #56c98d;
+  --tone-apps: #f58fb8;
+  --tone-lost: #ff6a5c;
+  --tone-sealed: #8a909a;
+
+  --focus: #74a9ff;
+
+  --font-sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+
+  --radius-small: 6px;
+  --radius: 8px;
+  --radius-panel: 12px;
+}

@@ -9,7 +9,6 @@ export const IPV6_HEADER = 40;
 export const UDP_HEADER = 8;
 export const TCP_BASE_HEADER = 20;
 export const MIN_FRAME_BYTES = 60;
-export const IPV4_MTU = 1500;
 export const IPV4_MSS = 1460;
 export const DNS_HEADER = 12;
 export const DNS_OPT_RR_BYTES = 11;

@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { ethernetLayer, ipv4Layer, tcpLayer } from "../builders/layers";
 import { IPV4_HEADER, IPV4_MSS, TCP_BASE_HEADER, tcpFrameBytes } from "../builders/sizes";
 import { tcpAck, tcpClose, tcpHandshake } from "../builders/tcp";

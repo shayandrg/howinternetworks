@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { ethernetLayer, ipv6Layer } from "../builders/layers";
 import { IPV6_HEADER, padFrameBytes } from "../builders/sizes";
 import {

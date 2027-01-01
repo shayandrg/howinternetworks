@@ -16,8 +16,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test
-      - run: npm run build
       - run: npx playwright install --with-deps chromium
+      # Builds the site first, see playwright.config.ts
       - run: npm run e2e
       - uses: actions/upload-artifact@v4
         if: failure()

@@ -1,4 +1,4 @@
-import type { Field, Layer, StageEvent, Tone } from "@/engine/types";
+import type { Field, Layer, StageEvent, Tone } from "@/content/types";
 import { DNS_CLIENT_PORT, LAPTOP_MAC, ROUTER_MAC } from "@/content/world";
 import {
   DNS_HEADER,

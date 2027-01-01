@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { dnsQuery, dnsResponse } from "../builders/dns";
 import {
   AUTH_SERVER_2_IP,

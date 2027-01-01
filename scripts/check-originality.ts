@@ -4,7 +4,7 @@ import { topics } from "../src/content";
 import { glossaryTerms } from "../src/content/glossary";
 
 const RESEARCH_DIR =
-  process.env.RESEARCH_DIR || "H:\\apps\\howinternetworks-research";
+  process.env.RESEARCH_DIR || path.resolve("..", "howinternetworks-research");
 
 const PROTOCOL_TOKENS = new Set([
   "http",

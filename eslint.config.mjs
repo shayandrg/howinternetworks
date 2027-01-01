@@ -1,18 +1,15 @@
-import { createConfigForNuxt } from "@nuxt/eslint-config/flat";
+import withNuxt from "./.nuxt/eslint.config.mjs";
 
-export default createConfigForNuxt({
-  features: {
-    stylistic: false,
+export default withNuxt({ ignores: ["design/**"] }, {
+  rules: {
+    // TypeScript already finds unknown names, and it understands generic components
+    "no-undef": "off",
+    // The only raw HTML is artwork from this repository
+    "vue/no-v-html": "off",
+    "vue/html-self-closing": ["warn", { html: { void: "always" } }],
+    "vue/require-default-prop": "off",
   },
 }).append({
-  ignores: [
-    ".nuxt/**",
-    ".output/**",
-    "dist/**",
-    "playwright-report/**",
-    "test-results/**",
-  ],
-  rules: {
-    "vue/no-v-html": "off",
-  },
+  files: ["app/pages/**", "app/error.vue"],
+  rules: { "vue/multi-word-component-names": "off" },
 });

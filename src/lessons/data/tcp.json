@@ -1,0 +1,1673 @@
+{
+ "id": "tcp",
+ "tile": "TCP",
+ "title": "TCP",
+ "initialTime": 10850,
+ "whatIf": [],
+ "lanes": [
+  {
+   "name": "Open",
+   "family": "transport"
+  },
+  {
+   "name": "Data",
+   "family": "apps"
+  },
+  {
+   "name": "Confirm",
+   "family": "transport"
+  },
+  {
+   "name": "Close",
+   "family": "transport"
+  }
+ ],
+ "steps": [
+  {
+   "name": "Open",
+   "caption": "Open a connection",
+   "screen": "Connecting",
+   "start": 0,
+   "end": 5530,
+   "waitMs": 34,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "Open",
+    "tone": "transport"
+   }
+  },
+  {
+   "name": "Send",
+   "caption": "Number every byte",
+   "screen": "Sending",
+   "start": 5530,
+   "end": 9420,
+   "waitMs": 18,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "Send",
+    "tone": "transport"
+   }
+  },
+  {
+   "name": "Lose",
+   "caption": "One piece gets lost",
+   "screen": "Receiving",
+   "start": 9420,
+   "end": 13310,
+   "waitMs": 17,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "Lose",
+    "tone": "lost"
+   }
+  },
+  {
+   "name": "Report",
+   "caption": "The laptop reports the gap",
+   "screen": "Waiting",
+   "start": 13310,
+   "end": 15560,
+   "waitMs": 26,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "Report",
+    "tone": "lost"
+   }
+  },
+  {
+   "name": "Resend",
+   "caption": "Only the lost piece is sent again",
+   "screen": "Receiving",
+   "start": 15560,
+   "end": 19450,
+   "waitMs": 18,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "Resend",
+    "tone": "transport"
+   }
+  },
+  {
+   "name": "Close",
+   "caption": "Both sides close",
+   "screen": "page",
+   "start": 19450,
+   "end": 26620,
+   "waitMs": 35,
+   "activeObjects": [
+    "router",
+    "internet",
+    "web"
+   ],
+   "cost": {
+    "label": "Close",
+    "tone": "transport"
+   }
+  }
+ ],
+ "messages": [
+  {
+   "name": "SYN",
+   "family": "transport",
+   "lane": 0,
+   "step": 0,
+   "start": 350,
+   "end": 1850,
+   "sentAtMs": 0,
+   "sealed": false,
+   "lost": false,
+   "bytes": 66,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 80",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "49152"
+      },
+      {
+       "label": "Destination Port",
+       "value": "80"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "0"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "0"
+      },
+      {
+       "label": "Header Length",
+       "value": "32 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "SYN"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      },
+      {
+       "label": "Options",
+       "value": "MSS=1460, NOP, WS=7, NOP, NOP, SACK Permitted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SYN-ACK",
+   "family": "transport",
+   "lane": 0,
+   "step": 0,
+   "start": 1990,
+   "end": 3490,
+   "sentAtMs": 17,
+   "sealed": false,
+   "lost": false,
+   "bytes": 66,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 49152",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "80"
+      },
+      {
+       "label": "Destination Port",
+       "value": "49152"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "0"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "1"
+      },
+      {
+       "label": "Header Length",
+       "value": "32 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "SYN, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      },
+      {
+       "label": "Options",
+       "value": "MSS=1460, NOP, WS=7, NOP, NOP, SACK Permitted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ACK",
+   "family": "transport",
+   "lane": 0,
+   "step": 0,
+   "start": 3630,
+   "end": 5130,
+   "sentAtMs": 34,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 80",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "49152"
+      },
+      {
+       "label": "Destination Port",
+       "value": "80"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "1"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Request",
+   "family": "apps",
+   "lane": 1,
+   "step": 1,
+   "start": 5880,
+   "end": 7380,
+   "sentAtMs": 34,
+   "sealed": false,
+   "lost": false,
+   "bytes": 127,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "113 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 80",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "49152"
+      },
+      {
+       "label": "Destination Port",
+       "value": "80"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "1"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "PSH, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ACK 74",
+   "family": "transport",
+   "lane": 2,
+   "step": 1,
+   "start": 7520,
+   "end": 9020,
+   "sentAtMs": 51,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 49152",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "80"
+      },
+      {
+       "label": "Destination Port",
+       "value": "49152"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "74"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Piece 1",
+   "family": "apps",
+   "lane": 1,
+   "step": 2,
+   "start": 9770,
+   "end": 11270,
+   "sentAtMs": 52,
+   "sealed": false,
+   "lost": true,
+   "bytes": 1514,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "1500 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 49152",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "80"
+      },
+      {
+       "label": "Destination Port",
+       "value": "49152"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "74"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Piece 2",
+   "family": "apps",
+   "lane": 1,
+   "step": 2,
+   "start": 11410,
+   "end": 12910,
+   "sentAtMs": 53,
+   "sealed": false,
+   "lost": false,
+   "bytes": 1514,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "1500 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 49152",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "80"
+      },
+      {
+       "label": "Destination Port",
+       "value": "49152"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1461"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "74"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gap",
+   "family": "transport",
+   "lane": 2,
+   "step": 3,
+   "start": 13660,
+   "end": 15160,
+   "sentAtMs": 69,
+   "sealed": false,
+   "lost": false,
+   "bytes": 66,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "52 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 80",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "49152"
+      },
+      {
+       "label": "Destination Port",
+       "value": "80"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "74"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "1"
+      },
+      {
+       "label": "Header Length",
+       "value": "32 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      },
+      {
+       "label": "Options",
+       "value": "NOP, NOP, SACK 1461..2921"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Piece 1",
+   "family": "apps",
+   "lane": 1,
+   "step": 4,
+   "start": 15910,
+   "end": 17410,
+   "sentAtMs": 95,
+   "sealed": false,
+   "lost": false,
+   "bytes": 1514,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:01",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "1500 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 49152",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "80"
+      },
+      {
+       "label": "Destination Port",
+       "value": "49152"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "1"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "74"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "All here",
+   "family": "transport",
+   "lane": 2,
+   "step": 4,
+   "start": 17550,
+   "end": 19050,
+   "sentAtMs": 112,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 80",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "49152"
+      },
+      {
+       "label": "Destination Port",
+       "value": "80"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "74"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "2921"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FIN",
+   "family": "transport",
+   "lane": 3,
+   "step": 5,
+   "start": 19800,
+   "end": 21300,
+   "sentAtMs": 113,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 80",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "49152"
+      },
+      {
+       "label": "Destination Port",
+       "value": "80"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "74"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "2921"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "FIN, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ACK",
+   "family": "transport",
+   "lane": 3,
+   "step": 5,
+   "start": 21440,
+   "end": 22940,
+   "sentAtMs": 129,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 49152",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "80"
+      },
+      {
+       "label": "Destination Port",
+       "value": "49152"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "2921"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "75"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FIN",
+   "family": "transport",
+   "lane": 3,
+   "step": 5,
+   "start": 23080,
+   "end": 24580,
+   "sentAtMs": 132,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Web",
+   "to": "Laptop",
+   "route": 1,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "192.168.1.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "203.0.113.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "192.168.1.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 49152",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "80"
+      },
+      {
+       "label": "Destination Port",
+       "value": "49152"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "2921"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "75"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "FIN, ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ACK",
+   "family": "transport",
+   "lane": 3,
+   "step": 5,
+   "start": 24720,
+   "end": 26220,
+   "sentAtMs": 148,
+   "sealed": false,
+   "lost": false,
+   "bytes": 60,
+   "from": "Laptop",
+   "to": "Web",
+   "route": 0,
+   "layers": [
+    {
+     "name": "Ethernet",
+     "family": "local",
+     "summary": "00:00:5e:00:53:02",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Destination MAC",
+       "value": "00:00:5e:00:53:02"
+      },
+      {
+       "label": "Source MAC",
+       "value": "00:00:5e:00:53:01"
+      },
+      {
+       "label": "EtherType",
+       "value": "0x0800 (IPv4)"
+      }
+     ]
+    },
+    {
+     "name": "IP",
+     "family": "routing",
+     "summary": "203.0.113.10",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Version / IHL",
+       "value": "4 / 5 (20 bytes)"
+      },
+      {
+       "label": "Total Length",
+       "value": "40 bytes"
+      },
+      {
+       "label": "TTL",
+       "value": "64"
+      },
+      {
+       "label": "Protocol",
+       "value": "TCP (6)"
+      },
+      {
+       "label": "Flags",
+       "value": "DF (Don't Fragment)"
+      },
+      {
+       "label": "Source IP",
+       "value": "192.168.1.10"
+      },
+      {
+       "label": "Destination IP",
+       "value": "203.0.113.10"
+      }
+     ]
+    },
+    {
+     "name": "TCP",
+     "family": "transport",
+     "summary": "port 80",
+     "sealed": false,
+     "fields": [
+      {
+       "label": "Source Port",
+       "value": "49152"
+      },
+      {
+       "label": "Destination Port",
+       "value": "80"
+      },
+      {
+       "label": "Sequence Number",
+       "value": "75"
+      },
+      {
+       "label": "Acknowledgment",
+       "value": "2922"
+      },
+      {
+       "label": "Header Length",
+       "value": "20 bytes"
+      },
+      {
+       "label": "Flags",
+       "value": "ACK"
+      },
+      {
+       "label": "Window Size",
+       "value": "65535"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "routes": [
+  "M166.6 253.9L165.4 251.3Q164.3 248.6 166.5 257.4L169 267Q171.2 275.7 174.7 284L181.5 300Q185 308.2 185.6 313.5L185.6 313.5Q186.2 318.8 193.7 323.8L235 350.8Q242.5 355.8 250.5 351.7L342.6 305.7Q350.6 301.7 357.5 295.9L370.1 285.5Q377.1 279.7 386 280.5L409.5 282.4Q418.4 283.2 424.8 289.6L429.4 294.2Q435.7 300.6 442.9 306L448.1 309.9Q455.2 315.3 458 323.9L462.9 339.4Q465.6 348 473.6 352L503.6 367Q511.6 371 515.4 362.8L518.2 356.8Q522 348.7 530 350.2L530 350.2Q538 351.7 546.1 347.7L622 309.7Q630 305.7 636.8 299.8L653 285.5",
+  "M653 285.5L636.8 299.8Q630 305.7 622 309.7L546.1 347.7Q538 351.7 530 350.2L530 350.2Q522 348.7 518.2 356.8L515.4 362.8Q511.6 371 503.6 367L473.6 352Q465.6 348 462.9 339.4L458 323.9Q455.2 315.3 448.1 309.9L442.9 306Q435.7 300.6 429.4 294.2L424.8 289.6Q418.4 283.2 409.5 282.4L386 280.5Q377.1 279.7 370.1 285.5L357.5 295.9Q350.6 301.7 342.6 305.7L250.5 351.7Q242.5 355.8 235 350.8L193.7 323.8Q186.2 318.8 185.6 313.5L185.6 313.5Q185 308.2 181.5 300L174.7 284Q171.2 275.7 169 267L166.5 257.4Q164.3 248.6 165.4 251.3L166.6 253.9"
+ ]
+}

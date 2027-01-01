@@ -1,4 +1,4 @@
-import type { StageEvent } from "@/engine/types";
+import type { StageEvent } from "@/content/types";
 import { ARP_PAYLOAD_BYTES, ETH_HEADER, padFrameBytes } from "./sizes";
 import { ethernetLayer } from "./layers";
 

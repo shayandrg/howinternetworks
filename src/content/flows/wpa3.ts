@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { AP_MAC, LAPTOP_MAC } from "../world";
 
 const SSID = "HomeNet-WPA3";

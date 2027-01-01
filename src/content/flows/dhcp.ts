@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { dhcpMessage } from "../builders/dhcp";
 import { LAPTOP_IP, LAPTOP_MAC, RESOLVER_IP, ROUTER_LAN_IP } from "../world";
 

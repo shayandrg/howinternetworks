@@ -1,4 +1,4 @@
-import type { StageEvent, Tone } from "@/engine/types";
+import type { StageEvent, Tone } from "@/content/types";
 import { LAPTOP_MAC, ROUTER_MAC } from "@/content/world";
 import { IPV4_HEADER, UDP_HEADER, udpFrameBytes } from "./sizes";
 import { ethernetLayer, ipv4Layer, udpLayer } from "./layers";

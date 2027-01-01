@@ -1,19 +1,12 @@
-<script setup>
-import { createPlayback } from "@/explorers/playback";
-import lesson from "@/explorers/home";
-definePageMeta({ layout: "explorer" });
-useHead({ title: "How the Internet Works", titleTemplate: "%s" });
-const { mobile, view, model } = useExplorer(() => createPlayback(lesson, navigateTo), true);
-const route = useRoute();
-watch(
-  () => route.hash,
-  () => model.value.mount(),
-);
-onNuxtReady(() => {
-  if (location.hash) model.value.mount();
-});
+<script setup lang="ts">
+import lesson from "@/lessons/data/https.json";
+import scene from "@/lessons/data/https.scene.json";
+import type { Lesson, LessonScene } from "@/lessons/types";
+
+useHead({ title: SITE_NAME, titleTemplate: null });
+useSeoMeta({ description: "Press Enter and follow every message your browser sends, one step at a time." });
 </script>
+
 <template>
-  <ExplorerHomeMobileView v-if="mobile" :v="view" />
-  <ExplorerHomeView v-else :v="view" />
+  <LessonPage :lesson="lesson as Lesson" :scene="scene as LessonScene" />
 </template>

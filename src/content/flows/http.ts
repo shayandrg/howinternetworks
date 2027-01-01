@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { dnsQuery, dnsResponse } from "../builders/dns";
 import { httpRequest, httpResponse } from "../builders/http";
 import { splitIntoSegments, IPV4_MSS } from "../builders/sizes";

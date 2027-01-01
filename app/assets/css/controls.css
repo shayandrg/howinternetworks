@@ -1,0 +1,131 @@
+/* Small building blocks that appear in every part of the site. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A coloured square that says which protocol family something belongs to */
+.swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+.swatch--large {
+  width: 10px;
+  height: 10px;
+}
+
+.scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.scroll-row {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--button-height, 40px);
+  padding: 0 14px;
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button--primary {
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
+
+.button--icon {
+  width: var(--button-height, 40px);
+  padding: 0;
+}
+
+.button--bare {
+  background: none;
+  color: var(--ink-soft);
+}
+
+/* A choice among neighbours */
+.chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--chip-height, 36px);
+  padding: 0 12px;
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--ink);
+}
+
+/* One line in a scrolling list */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: var(--row-height, 34px);
+  padding: 0 8px;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.list-row[aria-pressed="true"] {
+  background: var(--selected);
+}
+
+.note {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.note a {
+  color: var(--ink-soft);
+}

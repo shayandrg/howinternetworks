@@ -1,4 +1,4 @@
-import { defineFlow } from "../schema";
+import { defineFlow } from "../define-flow";
 import { tlsHandshake13 } from "../builders/tls";
 import { dnsQuery, dnsResponse } from "../builders/dns";
 import { ethernetLayer, ipv4Layer, tcpLayer } from "../builders/layers";

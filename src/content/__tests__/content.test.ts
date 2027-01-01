@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { StageEvent } from "@/engine/types";
+import type { StageEvent } from "@/content/types";
 import { topics } from "../index";
 import { FlowSchema, GlossaryTermSchema, type Flow } from "../schema";
 import { glossaryMap, glossaryTerms } from "../glossary";
-import { GROUP_LABELS } from "../groups";
 import { WORLD_PUBLIC_IPS } from "../world";
 
 const ALLOWED_SPEC_DOMAINS = new Set([
@@ -226,7 +225,6 @@ describe("topics content validation", () => {
       assertPlainSerializable(topic, topic.meta.slug);
 
       // 3. Group, prerequisites, related
-      expect(topic.meta.group in GROUP_LABELS, `unknown group ${topic.meta.group}`).toBe(true);
       for (const pre of topic.meta.prerequisites) {
         expect(PLANNED_SLUGS.has(pre), `unknown prerequisite ${pre}`).toBe(true);
       }
