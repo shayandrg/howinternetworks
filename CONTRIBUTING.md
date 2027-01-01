@@ -13,7 +13,7 @@ npm run dev
 
 1. Run `npm run check` (lint, typecheck, test, build).
 2. Run `npm run originality` to confirm no text was copied.
-3. Play every step of your topic in both Simple and Technical modes and in both Network and Sequence views.
+3. Run `npm run e2e`, and play every step of your topic on a desktop and a phone.
 
 ## Content rules (summary)
 

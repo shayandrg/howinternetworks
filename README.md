@@ -1,55 +1,44 @@
 # How the Internet Works
 
-A free, open-source, interactive atlas of how the internet works. Watch data move between devices one step at a time, read a plain-language caption for each step, and open any message to see what is inside it.
+An interactive atlas of the internet. Press Enter and follow every message, open any packet down to its bytes, trace a path through real sea cables, and see which networks carry your traffic.
 
-## Run locally
+Live at [howinternetworks.com](https://howinternetworks.com).
+
+## Run it
 
 ```
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Then open [http://localhost:3000](http://localhost:3000). You need Node 22 or newer.
 
-## Build and Cloudflare Workers deployment
+## Scripts
 
-This site is statically generated with Nuxt (`nuxt generate`) into `.output/public` and configured for Cloudflare Workers Static Assets via [wrangler.jsonc](wrangler.jsonc):
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Static site in `.output/public` |
+| `npm run check` | Lint, types, unit tests and build |
+| `npm run e2e` | Playwright tests against the built site |
+| `npm run originality` | Compares the lesson texts with a local research folder |
 
-- **Build command**: `npm run build` (`nuxt generate`)
-- **Deploy command**: `npx wrangler deploy` (or `npm run deploy`)
-
-## Checks
-
-```
-npm run lint        # ESLint (@nuxt/eslint)
-npm run typecheck   # nuxt prepare + vue-tsc (nuxt typecheck)
-npm run test        # Vitest unit & content tests
-npm run build       # Static generation to .output/public/
-npm run originality # Text originality against research pack
-npm run e2e         # Playwright end-to-end (builds first)
-npm run check       # lint + typecheck + test + build
-```
-
-## Folder structure
+## Where things are
 
 ```
-app/             Nuxt application (layouts, pages, Vue stage/flow/site components, CSS)
-server/          Nitro routes prerendered at build time (sitemap.xml, robots.txt)
-src/
-  content/       Topics, glossary, builders (CC BY-SA 4.0)
-  engine/        Deterministic timeline, frames, routing and player store
-  stage/         Framework-free SVG actor specs and chip tokens
-  lib/           Utilities (rich-text parser, search index, URL state, keyboard)
-docs/            Architecture, content guide, decisions
-scripts/         Build-time scripts
-tests/e2e/       Playwright specs
+src/         Everything that does not need Vue: data, packets, maps, layouts
+app/         The Nuxt application: pages, components, composables, styles
+public/      Scene drawings, and redirects for Cloudflare
+server/      sitemap.xml and robots.txt, written at build time
+tests/e2e/   Playwright tests. Unit tests sit next to the code in src/
 ```
 
-## Add a topic
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the parts fit together, and how to add a page.
 
-See [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md).
+## Deployment
 
-## Licenses
+Every push to `main` is built and deployed by Cloudflare Workers. [wrangler.jsonc](wrangler.jsonc) has the settings.
 
-- Code: [MIT](LICENSE)
-- Content (everything in `src/content/`): [CC BY-SA 4.0](LICENSE-CONTENT)
+## Licences
+
+The code is [MIT](LICENSE). Everything in `src/content/` and `src/topics/content/` is [CC BY-SA 4.0](LICENSE-CONTENT). The network examples come from [RouteViews](https://www.routeviews.org) (CC BY 4.0).

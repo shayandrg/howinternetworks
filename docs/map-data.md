@@ -1,13 +1,15 @@
-# Refreshing map data
+# Map data
 
-## BGP
+## Networks
 
-On Networks, enter an IPv4 address or canonical IPv4 prefix and press Enter or RIS. A blank input refreshes the selected prefix. Queries go directly to RIPEstat. Addresses use network-info first. The [BGP State endpoint](https://data.stat.ripe.net/docs/data-api/api-endpoints/bgp-state) supplies a timestamped view across RIS collectors. Repeat the lookup to refresh. The eight RouteViews examples remain fixed for repeatable lessons.
+The eight saved examples are in `src/networks/data/examples.json`. They come from RouteViews, 24 December 2026.
 
-The display uses the most frequently observed origin for the exact prefix. It collapses consecutive prepends, ranks links to fit the diagram and keeps the remaining AS hops for playback. The Tier 1 classification and familiar names come from the design. A dash means signature status was not checked. Observations from a collector do not establish which physical fibre carried a particular packet.
+A live lookup asks RIPEstat directly from the browser (`src/networks/ripe.ts`). Addresses go through `network-info` first, and then [`bgp-state`](https://data.stat.ripe.net/docs/data-api/api-endpoints/bgp-state) gives a timestamped view across the RIS collectors. The graph shows the origin seen most often, merges repeated networks, and keeps the busiest links. Signatures are not checked for live lookups. What a collector sees does not say which physical fibre carried a packet.
 
-## Submarine cables
+Tier 1 networks are a fixed list, because no official one exists.
 
-The three map views share the submarine atlas in src/explorers/sea-map.json. Terrestrial infrastructure is excluded pending licensing. Routes and local connections are estimates. Cuts are simulations.
+## Sea cables
 
-CableStatus links open the matching directory entry externally. No CableStatus records are hosted here.
+`src/cables/data/atlas.json` has the coast, the borders, 99 cables, their landings and 190 cities. Lines are base64 with variable-length integers, which `src/cables/atlas.ts` unpacks.
+
+Routes are approximate. Connections over land are estimates, and cutting a cable is a simulation. `cablestatus.json` links cables to their page on cablestatus.com. No data from there is stored here.

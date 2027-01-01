@@ -1,9 +1,15 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Working in this repository
 
-## This is NOT the Next.js you know
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first. In short:
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+- Nuxt 4, Vue 3, strict TypeScript, plain scoped CSS. No UI library and no Tailwind. Ask before adding a dependency.
+- Logic goes in `src/` without Vue, and gets a unit test. `app/` only shows it.
+- Reuse before you write: look in `app/components/base/`, `app/assets/css/controls.css` and `src/lib/`.
+- No inline styles, except for values that are computed. Use the tokens in `app/assets/css/tokens.css`.
+- Name things in full words. No `v`, `s` or `k2`.
+- Never copy a component to change a detail. Give it a prop.
+- A phone view reuses the state of the desktop view. Keep both working.
+- Texts: plain words, short, no dashes as punctuation, no exclamation marks. Do not invent facts.
+- Never type packet bytes, checksums or sequence numbers by hand. `src/packets/` works them out.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+Before you push: `npm run check` and `npm run e2e`.

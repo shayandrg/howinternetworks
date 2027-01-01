@@ -1,6 +1,8 @@
 # Content guide
 
-This guide covers how topics are structured, verified, written, and tested.
+This guide covers the protocol lessons in `src/content/flows/`: how they are structured, checked and written. The 28 topics in `src/topics/content/` follow the same writing rules, with captions of at most ten words.
+
+The site shows the title, tagline, facts, sources, step titles and messages of a lesson. The longer texts and captures are kept for later use.
 
 ## Topic model (`src/content/schema.ts`)
 
@@ -10,7 +12,7 @@ Every topic lives in `src/content/flows/<slug>.ts` and exports a single `Flow` c
 
 - `slug`: unique kebab-case URL identifier.
 - `kind`: `"flow"`, `collection`: `"protocols"`.
-- `group`: one of the 10 group ids in `src/content/groups.ts`.
+- `group`: one of the group ids in `src/content/schema.ts`.
 - `tagline`: at most 60 characters explaining what the protocol does for the reader.
 - `layer`: `{ tcpip, osi?, note? }`.
 - `prerequisites` and `related`: valid topic slugs.
@@ -22,8 +24,8 @@ Every topic lives in `src/content/flows/<slug>.ts` and exports a single `Flow` c
 
 Inside `simple` and `technical` prose:
 
-- `[[term-id]]` or `[[term-id|shown text]]`: links to an entry in `src/content/glossary.ts`.
-- `{{packet-id}}`: renders an interactive inline chip for a `packet` or `stream` event in the same step.
+- `[[term-id]]` or `[[term-id|shown text]]`: names an entry in `src/content/glossary.ts`.
+- `{{packet-id}}`: refers to a `packet` or `stream` event in the same step.
 - `` `code` ``: formats literal values, ports, flags, or commands.
 - No bold, italics, or raw HTML.
 
@@ -66,4 +68,4 @@ Use standard OS commands (`nslookup`/`Resolve-DnsName`, `dig`, `ping`, `tracert`
 2. Design the actor layout on the `1000 x 600` grid keeping actors at least `40` units from edges and clear of neighboring labels.
 3. Build steps using `src/content/builders/` and write original `simple` and `technical` copy.
 4. Add any missing glossary terms in `src/content/glossary.ts`.
-5. Run `npm run test` and `npm run originality`, and inspect the rendered topic in both modes, both views, and both themes.
+5. Run `npm run test` and `npm run originality`, and play the lesson on a desktop and on a phone.
